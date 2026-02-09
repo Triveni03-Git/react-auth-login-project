@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
-// TODO: Replace these with real imports or an API call
 import ResourceList from "../components/ResourceList";
-import { Resources } from "../data/resources"; // e.g., export const Resources = [...]
-
+import { Resources } from "../data/resources"; 
 function Dashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -30,8 +27,6 @@ function Dashboard() {
         // Simulate async
         await new Promise((res) => setTimeout(res, 1000));
         if (!isMounted) return;
-
-        // Replace with: const data = await api.get('/resources');
         setResources(Resources || []);
       } catch (err) {
         console.error(err);
@@ -50,8 +45,7 @@ function Dashboard() {
     logout();
     navigate("/login", { replace: true });
   };
-
-  // Guard against rendering before auth known
+  
   if (!user) {
     return <h3>Redirecting to login…</h3>;
   }
